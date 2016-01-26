@@ -91,7 +91,7 @@ feedback.start_date  #=> "2016-01-01"
 # New
 feedback = client.api.account.calls.feedback_summary.create(start_date=DateTime(2016, 1, 1),
                                                             end_date=DateTime(2016, 1, 5))
-feedback.start_date  #=> #<Date 2016-01-01 ..>
+feedback.start_date  #=> #<DateTime 2016-01-01 ..>
 ```
 
 ## Configurable HTTP Client
