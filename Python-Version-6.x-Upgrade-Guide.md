@@ -46,6 +46,26 @@ You'll also notice you have to call `fetch` at the end to get the actual instanc
 #=> <WorkspaceInstance status='active'...>
 ```
 
+### Phone Numbers endpoints
+In 5.x, `IncomingPhoneNumbers` and `AvailablePhoneNumbers` were rolled into one resource:
+
+```python
+# Old
+numbers = client.account.phone_numbers.search(country_code='US', type='Local', area_code='415')
+if numbers:
+  new_number = client.account.phone_numbers.create(phone_number=numbers[0].phone_number)
+  print('Bought {}!.format(new_number.phone_number))
+```
+
+In 6.x, we split the two endpoints so that they were consistent with the rest of the endpoints and so that it is more clear what endpoints of the Twilio API you are actually interacting with at any given time:
+
+```python
+numbers = client.api.account.available_phone_numbers('US').local.read(area_code='415')
+if numbers:
+  new_number = client.account.incoming_phone_numbers.create(phone_number=numbers[0].phone_number)
+  print('Bought {}!.format(new_number.phone_number))
+```
+
 ## Listing Resources
 There are now 2 ways to get a list of resources: `read` and `stream`.
 - `read` does exactly what `list` used to: it returns an `Array` that contains the Instances of resources.
