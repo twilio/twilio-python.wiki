@@ -4,24 +4,24 @@ This is an upgrade guide for moving from 5.x to 6.x versions of the `twilio-pyth
 In `twilio-python` 5.x, you would import clients like this:
 
 ```python
-from twilio import TwilioRest
-from twilio import TwilioLookups
-from twilio import TwilioTaskRouter
+from twilio.rest import TwilioRestClient
+from twilio.rest import TwilioLookupsClient
+from twilio.rest import TwilioTaskRouterClient
 ...
 ```
 
 Now, in 6.x, there is only 1 object you need to import:
 
 ```python
-from twilio import Twilio
+from twilio.rest import Client
 ```
 
-You can initialize it just as you did `TwilioRest` before:
+You can initialize it just as you did `TwilioRestClient` before:
 
 ```python
-from twilio import Twilio
+from twilio.rest import Client
 
-client = Twilio('ACxxx', 'AUTHTOKEN')
+client = Client('ACxxx', 'AUTHTOKEN')
 ```
 
 ## Accessing Resources
