@@ -1,5 +1,7 @@
 This is an upgrade guide for moving from 5.x to 6.x versions of the `twilio-python` helper library.
 
+**Note: twilio-python 6.x only supports Python 2.7+**
+
 ## Import
 In `twilio-python` 5.x, you would import clients like this:
 
