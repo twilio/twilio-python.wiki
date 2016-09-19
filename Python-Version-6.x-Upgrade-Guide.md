@@ -32,9 +32,9 @@ client = Client('ACxxx', 'AUTHTOKEN')
 call = client.account.calls('CA123xxx')
 
 # New
-call = client.api.v2010.account.calls('CA123xxx').fetch
+call = client.api.v2010.account.calls('CA123xxx').fetch()
 ## OR
-call = client.account.calls('CA123xxx').fetch
+call = client.account.calls('CA123xxx').fetch()
 ```
 
 The new library makes Twilio API subdomains (Lookups, Conversations, Monitor, etc.) first-class citizens. You can now also pin your interactions to the Twilio API to specific versions of that API (so here, `.v2010.` ensures we always talk to the 2010-04-01 version of the API). This allows you to migrate portions of your code to future versions independently without having to do a full upgrade when you update the library.
@@ -44,7 +44,7 @@ You'll also notice you have to call `fetch` at the end to get the actual instanc
 ```python
 > workspace = client.taskrouter.workspaces('WSxxx')
 #=> <WorkspaceContext ...>
-> workspace.fetch
+> workspace.fetch()
 #=> <WorkspaceInstance status='active'...>
 ```
 
