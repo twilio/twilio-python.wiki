@@ -117,7 +117,7 @@ feedback.start_date  #=> #<DateTime 2016-01-01 ..>
 ```
 
 ## Configurable HTTP Client
-You can now plug your own HTTP client into the `Twilio` client! Just make a wrapper that conforms to the [HttpClient Interface](https://twilio.github.io/twilio-php/class-Twilio.Http.Client.html). Then, pass an initialized object into the `Twilio` object:
+You can now plug your own HTTP client into the `Twilio` client! Just make a wrapper that conforms to the [HttpClient Interface](http://temp.com). Then, pass an initialized object into the `Twilio` object:
 
 ```python
 custom_client = MyCustomClient()
